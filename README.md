@@ -415,47 +415,15 @@ CodeArchaeologist:  "calculateTotal() contract changed. 6 of 18 callers still us
 
 ## 🏛️ System Architecture & 8-Phase Pipeline
 
-```mermaid
-flowchart TB
-    subgraph Client ["Interactive Studio UI — React 18 + TypeScript + Vite"]
-        UI1["Overview Dashboard"]
-        UI2["Topology Graph Explorer"]
-        UI3["Blast Radius Simulator"]
-        UI4["SystemDNA Migration Preview"]
-        UI5["Shift Handover Pro"]
-        UI6["Evidence AI Chat"]
-        UI7["Chesterton & Knowledge-Loss Hub"]
-        UI8["Phase 7 Evaluation & Benchmarks"]
-    end
+<div align="center">
+  <img src="assets/architecture_pipeline.png" alt="CodeArchaeologist Studio System Architecture & 8-Phase Pipeline" width="100%" />
+</div>
 
-    subgraph Adapters ["Interface Adapters"]
-        MCP["FastMCP Server\nCursor / Claude / Copilot"]
-        CLI["CLI — ca handover / ca fence\nca multi-repo / ca benchmark"]
-        REST["FastAPI REST Gateway\n(Port 7860)"]
-    end
+### Layer Overview
 
-    subgraph Phases ["8-Phase Compiler & Mining Pipeline"]
-        P1["Phase 1 — Ingestion\nGit Clone · ZIP Extract · LF Normalisation"]
-        P2["Phase 2 — AST\nTree-Sitter Multi-Lang Parser\nTS · JS · Java · Go · Python"]
-        P3["Phase 3 — Graph\nDependency & Call Multigraph Builder"]
-        P4["Phase 4 — Archaeology\nGit Mining · Chesterton Fence · Bus Factor"]
-        P5["Phase 5 — Knowledge RAG\nHybrid RRF · BM25 · Grounding Verifier"]
-        P6["Phase 6 — Blast Radius\nAST BFS Reachability · Jaccard Co-Change"]
-        P7["Phase 7 — Evaluation\nPrecision Matrix · HalfDone-Bench · Multi-Repo"]
-        P8["Phase 8 — Modernisation\nSystemDNA Preview · Shift Handover Engine"]
-    end
-
-    subgraph Storage ["Persistence Layer"]
-        DB[("SQLite WAL\nDatabase")]
-        GitCache[("Cloned &\nLocal Repos")]
-    end
-
-    Client <--> REST
-    MCP <--> Phases
-    CLI <--> Phases
-    REST --> P1 --> P2 --> P3 --> P4 --> P5 --> P6 --> P7 --> P8
-    Phases --> Storage
-```
+- **Interfaces & Adapters**: Unified access via the React 18 **Web Studio UI** (8 interactive modules), **FastAPI REST Gateway** (19 verified endpoints on port 7860), **`ca` CLI**, and **FastMCP Server** (Cursor, Claude Desktop, Copilot).
+- **8-Phase Core Pipeline**: Deterministic flow from repository ingestion and Tree-Sitter AST parsing (`P1`–`P2`) → dependency multigraph and Git archaeology (`P3`–`P4`) → grounded RAG retrieval and blast-radius modeling (`P5`–`P6`) → empirical evaluation and live handover / SystemDNA planning (`P7`–`P8`).
+- **Storage & Runtime**: Persistent **SQLite WAL** database, cached **Git repositories** (live WIP, staged diffs, stashes, and commit logs), and offline-first execution (`LOCAL_ONLY=true`) with optional Gemini/OpenAI synthesis.
 
 ### Phase Summary
 
