@@ -17,3 +17,9 @@ build/
 **/build/
 .pytest_cache/
 
+# Local-only documentation (kept on disk, excluded from GitHub)
+DEMO_WALKTHROUGH.md
+DEPLOYMENT_GUIDE.md
+DEVPOST_SUBMISSION.md
+KEEP_ALIVE_AND_ANALYTICS.md
+
