@@ -13,7 +13,7 @@
 [![React 18](https://img.shields.io/badge/React-18.3-61DAFB.svg?logo=react&logoColor=black)](https://reactjs.org/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.110+-009688.svg?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
 [![Tree-Sitter](https://img.shields.io/badge/Tree--Sitter-TS%20%7C%20JS%20%7C%20Java%20%7C%20Go%20%7C%20Py-blueviolet.svg)](https://tree-sitter.github.io/)
-[![AST Precision](https://img.shields.io/badge/Measured%20AST%20Precision-85%25%2B%20Empirical-success.svg)](#-ast-compiler-vs-text-grep-precision-matrix)
+[![Multi-Repo F1](https://img.shields.io/badge/Multi--Repo%20Blast%20F1-0.799%20(12%20commits)-success.svg)](#-6--calibrated-blast-radius--multi-repository-empirical-benchmarks)
 [![Tests](https://img.shields.io/badge/Pytest-50%2F50%20Passing-brightgreen.svg?logo=pytest&logoColor=white)](#-empirical-validation--test-suite-5050-passing)
 [![Release](https://img.shields.io/badge/Release-v1.1.0--production-orange.svg)](#)
 [![Render](https://img.shields.io/badge/Render-Deployed%20Active-FF4F8B.svg?logo=render&logoColor=white)](https://codearchaeologist-studio.onrender.com)
@@ -30,7 +30,6 @@
 
 ## 📑 Table of Contents
 
-- [🎯 Challenge Track & Strategic Fit](#-challenge-track--strategic-fit)
 - [📌 Executive Problem & Breakthrough](#-executive-problem--breakthrough)
 - [🔬 Theoretical Foundations (LASE · Getafix · Refazer · Daikon)](#-theoretical-foundations--systematic-edit-research)
 - [✨ Core Capabilities & Innovations](#-core-capabilities--innovations)
@@ -61,7 +60,7 @@
 
 **Problem 1 — The Incomplete Handover Crisis**
 
-In engineering teams working across shifts, time zones, or sprints, **40% of maintenance hours** are burned reconstructing partially implemented features. When an engineer leaves a refactoring half-finished — say, updating 12 of 18 call sites — the incoming developer must guess what changed, what invariants broke, and which callers still invoke the old contract.
+In engineering teams working across shifts, time zones, or sprints, significant maintenance time is burned reconstructing partially implemented features. When an engineer leaves a refactoring half-finished — say, updating 12 of 18 call sites — the incoming developer must guess what changed, what invariants broke, and which callers still invoke the old contract.
 
 **Problem 2 — The Cloud Modernization Bottleneck**
 
@@ -77,8 +76,8 @@ Enterprises modernizing legacy systems face a wall of manual analysis. Rudimenta
 │  reads 1,200      │ branch across 12 services                │ Handover Briefing │
 │  lines of diffs   │                                          │ in 30 seconds     │
 ├───────────────────┼─────────────────────────────────────────┼───────────────────┤
-│  grep customer_id │ 47 matches — comments, mocks,            │ 18 verified AST   │
-│  across repo      │ unrelated parameters, and string labels  │ invocation sites  │
+│  grep customer_id │ Comments, mocks, unrelated params,       │ Verified AST      │
+│  across repo      │ and string labels (false positives)      │ invocation sites  │
 ├───────────────────┼─────────────────────────────────────────┼───────────────────┤
 │  Cloud migration  │ Manual wave sequencing, downtime risk,   │ Topological 4-wave│
 │  planning         │ no SQL migration preview                 │ SQL preview + diff │
@@ -89,9 +88,9 @@ Enterprises modernizing legacy systems face a wall of manual analysis. Rudimenta
 | :--- | :--- |
 | **Live Git Shift Handover** | Extracts real `git diff`, `git stash`, and branch WIP. Changed symbols traverse the AST call multigraph to flag callers using the old contract, with executable unified diff patches generated. |
 | **Compiler-Grade Tree-Sitter Parser** | Native C ABI grammars for TypeScript, JavaScript (TSX/JSX), Java, Go, and Python. Pinned `tree-sitter==0.25.2` for ABI 14/15 stability on Python 3.13+. |
-| **Measured Precision Matrix** | Side-by-side empirical comparison of text grep (38.3% precision, 47 matches) vs. AST resolver (85.7%–100% precision, 18 callers). No synthetic floors. |
+| **Grep vs. AST Precision Matrix** | Side-by-side comparison of raw text grep against Tree-Sitter AST symbol lookup, categorizing comment/string false positives and indirect references per repository. |
 | **SystemDNA Migration Preview** | Topological Kahn-sort 4-wave planner, zero-downtime shadow-column SQL dual-write, and executable rename diff patches. |
-| **Multi-Repo Benchmark** | Blast radius evaluated over 12 labeled multi-file commits across 3 production codebases. Macro Precision: **70.8%**, Macro Recall: **91.7%**, Macro F1: **0.799**. |
+| **Multi-Repo Benchmark** | Blast radius evaluated over 12 labeled multi-file commits across 3 distinct repositories. Macro Precision: **70.8%**, Macro Recall: **91.7%**, Macro F1: **0.799**. |
 | **HalfDone-Bench** | Reproducible evaluation suite measuring recovery of withheld edits from half-finished commits. |
 | **Chesterton's Fence** | Algorithmic risk score fusing author departure ratio, change coupling, code age, and test deficit. |
 
@@ -231,16 +230,16 @@ Text-based tools (`grep`, `ripgrep`, basic regex) are fundamentally ill-equipped
 └──────────────────────────────────────────────┴──────────────────────────────────────────────┘
 ```
 
-**Measured Precision Comparison:**
+**How the Precision Matrix Works (per repository via `/api/repo/{id}/precision-matrix`):**
 
-| Metric | Naive Text Grep | Tree-Sitter AST Resolver | Delta |
-| :--- | :---: | :---: | :---: |
-| Raw symbol matches | 47 | 18 | — |
-| True positive callers | 18 | 18 | 0 |
-| False positives (comments, strings, unrelated) | 29 | 0–2 | **−27 to −29** |
-| **Measured Precision** | **38.3%** | **85.7% – 100%** | **+47.4 pp** |
-| Missed destructured aliases | 8 | 0 | **−8** |
-| Cross-language (SQL param binding) | ❌ Missed | ✅ Resolved | — |
+| Capability | Naive Text Grep | Tree-Sitter AST Resolver |
+| :--- | :---: | :---: |
+| Inert comment matches | Flagged as matches | Filtered out |
+| String literal / UI label matches | Flagged as matches | Filtered out when unbound |
+| Aliased / destructured imports | Missed | Tracked via AST import/symbol tables |
+| Output reported | Raw line matches | Signal-to-noise ratio, false positives & rescued refs |
+
+> *Note:* Actual counts and signal-to-noise percentages depend on the ingested repository and target symbol. For cross-repository validation with zero floors, see the [Multi-Repository Blast Radius Benchmark](#multi-repository-blast-radius-benchmark-results) below.
 
 ---
 
@@ -343,7 +342,7 @@ flowchart LR
     Q["Developer Query\n'Which services call calculateTotal?'"] --> R["Hybrid RRF Retriever\nDense + BM25"]
     R --> G["AST Grounding Verifier\nFile path · Symbol · Line · Commit hash\nall cross-checked against DB & multigraph"]
     G -->|"All citations verified"| A["BLUF Answer\n+ Evidence block\nwith exact line anchors"]
-    G -->|"Fabricated claim detected"| B["⚠️ Insufficient Evidence\nSafe fallback — no hallucination"]
+    G -->|"Fabricated claim detected"| B["⚠️ Insufficient Evidence\nSafe fallback — unverified claim blocked"]
 ```
 
 | Guarantee | Mechanism |
@@ -364,7 +363,7 @@ flowchart LR
 | **Unfinished Edit Inference** | ❌ | ❌ | ❌ | ❌ | ✅ **LASE / Getafix / Refazer Systematic Edits** |
 | **Broken Caller Contract Detection** | ❌ Blind | ⚠️ Linter | ⚠️ Manual | ❌ | ✅ **Call-Graph Traversal + Auto Patch** |
 | **Mined Invariant Shield** | ❌ | ⚠️ Hardcoded | ❌ | ❌ | ✅ **Daikon-Style Commit & Enum Invariant Mining** |
-| **Empirical Precision Matrix** | ❌ | ❌ Closed | ❌ | ❌ | ✅ **Measured 85%+ vs. 38.3% Grep** |
+| **Grep vs. AST Precision Matrix** | ❌ | ❌ Closed | ❌ | ❌ | ✅ **Per-Repo Signal/Noise Breakdown** |
 | **Multi-Repo Benchmark** | ❌ | ❌ | ❌ | ❌ | ✅ **70.8% P / 91.7% R / 0.799 F1 (12 commits, 3 repos)** |
 | **Refactoring Risk Scoring** | ❌ | ⚠️ Debt hours | ❌ | ⚠️ Churn | ✅ **Chesterton's Fence Score + Knowledge-Loss Map** |
 | **HalfDone-Bench Evaluation** | ❌ | ❌ | ❌ | ❌ | ✅ **Reproducible Recovery Benchmark Suite** |
@@ -384,7 +383,7 @@ flowchart LR
 
 ```
 Sourcegraph:  "Find all references to calculateTotal across repos"
-              → Returns 47 raw text matches including comments and test mocks
+              → Returns text/symbol matches including comments, tests, and committed code
 
 CodeArchaeologist:  "calculateTotal signature changed in WIP diff — 6 callers on old contract"
                     → Returns 6 exact AST-verified call sites with executable patch diffs
@@ -512,9 +511,6 @@ python backend/app/cli.py benchmark --repo-id default --tasks 5
 
 # Multi-repository blast radius benchmark (new in v1.1.0)
 python backend/app/cli.py multi-repo --commits 4
-
-# AST vs. Grep precision matrix for a symbol
-python backend/app/cli.py precision-matrix --repo-id default --symbol "calculateTotal"
 ```
 
 ---
@@ -714,26 +710,28 @@ codearchaeologist-studio/
 │   │   ├── mcp_server.py                    # FastMCP Server for Claude / Cursor / Copilot
 │   │   ├── pipeline.py                      # Master 8-phase pipeline coordinator
 │   │   ├── phase1_ingestion/                # Git cloner & ZIP repository extractor
-│   │   │   └── tree_sitter_parser.py        # Compiler-grade Tree-Sitter multi-lang parser
-│   │   ├── phase2_ast/                      # Native Python AST fallback parser
+│   │   ├── phase2_ast/
+│   │   │   └── tree_sitter_parser.py        # Tree-Sitter multi-lang parser (TS, JS, Java, Go, Py)
 │   │   ├── phase3_graph/                    # Multigraph topology & call-flow builder
 │   │   ├── phase4_archaeology/              # Git mining, Chesterton Fence, bus-factor
 │   │   ├── phase5_knowledge_rag/            # Hybrid vector retriever & grounding verifier
 │   │   ├── phase6_blast_radius/             # BFS blast radius & ML co-change model
 │   │   ├── phase7_evaluation/
 │   │   │   ├── multi_repo_benchmark.py      # Multi-repo blast radius benchmark (NEW v1.1.0)
-│   │   │   └── precision_matrix_evaluator.py
+│   │   │   └── precision_matrix.py          # Per-repo grep vs. AST signal/noise evaluator
 │   │   └── phase8_modernization/
 │   │       ├── handover_engine.py           # Live Git shift handover & patch synthesis
 │   │       └── systemdna_engine.py          # SystemDNA migration plan preview
 │   └── run.py                               # Dynamic host/port async Uvicorn launcher
+├── assets/
+│   └── architecture_pipeline.png            # High-DPI 8-phase architecture diagram
 ├── frontend/
 │   ├── src/
 │   │   ├── pages/                           # 8 Studio modules (Overview, Handover, etc.)
 │   │   │   └── EvaluationPage.tsx           # Phase 7 benchmark dashboard (NEW v1.1.0)
 │   │   ├── components/                      # D3 Graph, FileTree, Header, Chat Drawer
 │   │   ├── api/client.ts                    # Resilient TypeScript API client w/ backoff
-│   │   └── index.css                        # Theme engine — Dark Studio / Cyber Neon / Aurora
+│   │   └── index.css                        # 4 Themes: Light / Dark / Cyber Neon / Aurora
 │   ├── dist/                                # Compiled production SPA (served by FastAPI)
 │   └── package.json
 ├── tests/                                   # 50 Pytest cases across all phases
@@ -744,6 +742,12 @@ codearchaeologist-studio/
 ├── thumbnail.jpg                            # Product showcase graphic
 └── README.md                                # This document
 ```
+
+---
+
+## 🚧 Project Stage & Current Status
+
+CodeArchaeologist Studio is a **student-built, open-source project (`v1.1.0-production`)** tested on real multi-language repositories (including 55 source files in `PrioritiQ` parsed end-to-end across all 8 phases, plus 12 labeled multi-file commits across 3 codebases). It has **not yet** undergone audited enterprise production rollouts; built-in telemetry is in place to track real adoption as teams try the hosted studio or self-host it.
 
 ---
 
